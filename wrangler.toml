@@ -1,6 +1,7 @@
 name = "flappy-pet"
 pages_build_output_dir = "."
 
-[[kv_namespaces]]
-binding = "SCORES"
-id = "a92df468c8644d719428a8a6296374a3"
+[[d1_databases]]
+binding = "DB"
+database_name = "flappy-pet-scores"
+database_id = "e7923f63-b151-4c65-b1a9-7b424d59b40f"
