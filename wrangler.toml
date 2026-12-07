@@ -1,0 +1,6 @@
+name = "flappy-pet"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "SCORES"
+id = "a92df468c8644d719428a8a6296374a3"

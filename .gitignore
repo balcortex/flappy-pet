@@ -2,5 +2,8 @@
 server.log
 scores.json
 
+# deploy staging
+.deploy/
+
 # dependencies
 node_modules/

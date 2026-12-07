@@ -17,38 +17,30 @@ Scores are stored in `scores.json` (gitignored).
 
 ## Deploy to Cloudflare Pages
 
-The score API runs as Pages Functions backed by a Workers KV namespace.
+Live at **https://flappy-pet.pages.dev**
 
-### 1. Create the KV namespace
+The score API runs as Pages Functions backed by a Workers KV namespace
+(`flappy-pet-scores`, id `a92df468c8644d719428a8a6296374a3`), bound as `SCORES`
+via `wrangler.toml`. The functions read/write the `leaderboard` key
+(a JSON array of `{name, score}`).
 
-In the Cloudflare dashboard: **Storage & Databases → KV → Create namespace**,
-e.g. name it `flappy-pet-scores`.
-
-### 2. Bind it to the Pages project
-
-**Workers & Pages → flappy-pet → Settings → Functions → KV namespace bindings**
-
-- Variable name: `SCORES`
-- KV namespace: the one you created
-
-The functions read/write the `leaderboard` key (a JSON array of `{name, score}`).
-
-### 3. Build settings
-
-- Framework preset: **None**
-- Build command: *(none)*
-- Build output directory: `/` (repo root — `index.html` lives there)
-
-Functions in `functions/` are picked up automatically. The game calls
-`/api/leaderboard` and `/api/score` with relative URLs, so no code changes are needed.
-
-### Optional: seed the leaderboard
-
-Upload your local `scores.json` as the initial KV value:
+### Redeploying
 
 ```bash
-npx wrangler kv key put "leaderboard" --binding SCORES --path scores.json --remote
+rm -rf .deploy && mkdir .deploy
+cp index.html .deploy/ && cp -r functions .deploy/
+npx wrangler@3 pages deploy .deploy --project-name flappy-pet --branch main
 ```
 
-(Run from the repo root with wrangler authenticated; `--binding` resolves the
-namespace id via the Cloudflare API for this Pages project.)
+> **Note:** use `wrangler@3` — wrangler 4.171.1 fails to publish Pages Functions
+> with a bogus `No such module "node:stream"` error. Also avoid `--path` with
+> `wrangler kv key put` (silently no-ops on this setup); pass `--value` instead.
+
+### Managing scores
+
+```bash
+# view
+npx wrangler@3 kv key get "leaderboard" --namespace-id a92df468c8644d719428a8a6296374a3
+# reset
+npx wrangler@3 kv key delete "leaderboard" --namespace-id a92df468c8644d719428a8a6296374a3
+```
