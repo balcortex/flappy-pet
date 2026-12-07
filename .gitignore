@@ -1,0 +1,6 @@
+# runtime data
+server.log
+scores.json
+
+# dependencies
+node_modules/
