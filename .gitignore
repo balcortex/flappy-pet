@@ -6,4 +6,4 @@ scores.json
 .deploy/
 
 # dependencies
-node_modules/
+node_modules/.wrangler/
