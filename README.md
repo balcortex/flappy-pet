@@ -26,15 +26,14 @@ via `wrangler.toml`. The functions read/write the `leaderboard` key
 
 ### Redeploying
 
-```bash
-rm -rf .deploy && mkdir .deploy
-cp index.html .deploy/ && cp -r functions .deploy/
-npx wrangler@3 pages deploy .deploy --project-name flappy-pet --branch main
-```
+The project is connected to this repo — **just push to `main`** and Cloudflare
+Pages builds and deploys automatically (`index.html` at repo root, functions
+from `functions/`).
 
-> **Note:** use `wrangler@3` — wrangler 4.171.1 fails to publish Pages Functions
-> with a bogus `No such module "node:stream"` error. Also avoid `--path` with
-> `wrangler kv key put` (silently no-ops on this setup); pass `--value` instead.
+> **Note:** for KV/score-management commands use `wrangler@3` — wrangler 4.171.1
+> fails to publish Pages Functions with a bogus `No such module "node:stream"`
+> error. Also avoid `--path` with `wrangler kv key put` (silently no-ops on this
+> setup); pass `--value` instead.
 
 ### Managing scores
 
